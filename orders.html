@@ -1,0 +1,178 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Orders - Shoe Ecommerce</title>
+    <link rel="stylesheet" href="style.css">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://stackpath.bootstrapcdn.com/font-awesome/4.7.0/css/font-awesome.min.css">
+</head>
+<body>
+    <!-- Header -->
+    <div class="container">
+        <div class="navbar">
+            <div class="logo">
+                <a href="index.html"><img src="images/logo.png" width="125px"></a>
+            </div>
+            <nav>
+                <ul id="MenuItems">
+                    <li><a href="index.html">Home</a></li>
+                    <li><a href="products.html">Products</a></li>
+                    <li><a href="account.html">Account</a></li>
+                    <li><a href="orders.html">Orders</a></li>
+                    <li><a href="cart.html">Cart <span id="cart-counter" style="display: none;"></span></a></li>
+                </ul>
+            </nav>
+            <img src="images/menu.png" class="menu-icon" onclick="menutoggle()">
+        </div>
+    </div>
+
+    <!-- Password Prompt for Admin Panel -->
+    <div id="password-prompt" class="password-prompt">
+        <div class="password-modal">
+            <h2>Admin Access Required</h2>
+            <p>Please enter the admin password to view orders.</p>
+            <input type="password" id="admin-password" placeholder="Enter password">
+            <button onclick="checkPassword()">Submit</button>
+            <p id="error-message" style="color: red; display: none;">Incorrect password. Please try again.</p>
+        </div>
+    </div>
+
+    <!-- Orders Page -->
+    <div class="small-container orders-page" id="orders-page" style="display: none;">
+        <h2 class="title">Your Orders</h2>
+
+        <!-- Filter Buttons -->
+        <div class="filter-buttons">
+            <button onclick="filterOrders('')">All Orders</button>
+            <button onclick="filterOrders('pending')">Pending</button>
+            <button onclick="filterOrders('delivered')">Delivered</button>
+        </div>
+
+        <!-- Orders Container -->
+        <div id="orders-container">
+        </div>
+    </div>
+
+    <!-- Footer -->
+    <div class="footer">
+        <div class="container">
+            <div class="row">
+                <div class="footer-col-1">
+                    <h3>Download Our App</h3>
+                    <p>Download App for Android and ios mobile phone.</p>
+                    <div class="app-logo">
+                        <img src="images/play-store.png">
+                        <img src="images/app-store.png">
+                    </div>
+                </div>
+                <div class="footer-col-2">
+                    <img src="images/logo-white.png">
+                    <p>Our Purpose Is To Sustainably Make the Pleasure and Benefits of Sports Accessible to the Many.</p>
+                </div>
+                <div class="footer-col-3">
+                    <h3>Useful Links</h3>
+                    <ul>
+                        <li>Coupons</li>
+                        <li>Blog Post</li>
+                        <li>Return Policy</li>
+                        <li>Join Affiliate</li>
+                    </ul>
+                </div>
+                <div class="footer-col-4">
+                    <h3>Follow us</h3>
+                    <ul>
+                        <li>Facebook</li>
+                        <li>Twitter</li>
+                        <li>Instagram</li>
+                        <li>Youtube</li>
+                    </ul>
+                </div>
+            </div>
+            <hr>
+            <p class="copyright">Copyright 2023 - Shoe Ecommerce</p>
+        </div>
+    </div>
+
+    <!-- JS -->
+    <script src="script.js"></script>
+    <script>
+        let orders = [];
+
+        // Check password for admin access
+        function checkPassword() {
+            const password = document.getElementById('admin-password').value;
+            if (password === 'admin123') {
+                document.getElementById('password-prompt').style.display = 'none';
+                document.getElementById('orders-page').style.display = 'block';
+                loadOrders();
+            } else {
+                document.getElementById('error-message').style.display = 'block';
+            }
+        }
+
+        // Load orders from API
+        async function loadOrders(status = '') {
+            try {
+                const url = status ? `http://localhost:3001/api/orders?status=${status}` : 'http://localhost:3001/api/orders';
+                const response = await fetch(url);
+                if (response.ok) {
+                    orders = await response.json();
+                    displayOrders();
+                } else {
+                    document.getElementById('orders-container').innerHTML = '<p>Failed to load orders.</p>';
+                }
+            } catch (error) {
+                console.error('Error loading orders:', error);
+                document.getElementById('orders-container').innerHTML = '<p>Error loading orders. Please check your connection.</p>';
+            }
+        }
+
+        // Filter orders
+        function filterOrders(status) {
+            loadOrders(status);
+        }
+
+        // Display orders
+        function displayOrders() {
+            const container = document.getElementById('orders-container');
+            if (orders.length === 0) {
+                container.innerHTML = '<p>No orders found.</p>';
+                return;
+            }
+
+            container.innerHTML = orders.map(order => `
+                <div class="order-card">
+                    <div class="order-header">
+                        <h3>Order ID: ${order.id}</h3>
+                        <span class="order-status ${order.status}">${order.status}</span>
+                        <p>Order Date: ${new Date(order.orderDate).toLocaleDateString()}</p>
+                    </div>
+                    <div class="order-items">
+                        ${order.items.map(item => `
+                            <div class="order-item">
+                                <img src="${item.image}" alt="${item.name}">
+                                <div class="item-details">
+                                    <p>${item.name}</p>
+                                    <small>Size: ${item.size} | Quantity: ${item.quantity}</small>
+                                    <p>₹${(item.price * item.quantity).toFixed(2)}</p>
+                                </div>
+                            </div>
+                        `).join('')}
+                    </div>
+                    <div class="order-total">
+                        <strong>Total: ₹${order.total.toFixed(2)}</strong>
+                        ${order.status === 'pending' ? `<button class="deliver-btn" onclick="markAsDelivered(${order.id})">Mark as Delivered</button>` : ''}
+                    </div>
+                </div>
+            `).join('');
+        }
+
+        // Load cart counter on page load
+        document.addEventListener('DOMContentLoaded', function() {
+            updateCartCounter();
+        });
+    </script>
+</body>
+</html>

@@ -107,9 +107,25 @@ p{
     min-width: 200px;
     margin-bottom: 50px;
     transition: transform 0.5s;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    text-align: center;
 }
 .col-4 img{
     width:100%;
+    height: 300px;
+    object-fit: cover;
+}
+.col-4 h4{
+    margin: 10px 0;
+    font-size: 16px;
+    line-height: 1.2;
+}
+.col-4 p{
+    font-size: 14px;
+    color: #ff523b;
+    font-weight: bold;
 }
 .title{
     text-align: center;
@@ -174,7 +190,7 @@ small{
     border-radius: 50%;/*square images converted to round shape box*/
 }
 .testimonial .col-3:hover{
-    transform: translateY(-10px);
+    transform: translateY(-10px);   
 }
 .fa.fa-quote-left{
     font-size: 34px;
@@ -213,6 +229,157 @@ small{
     color: #8a8a8a;
     font-size: 14px;
     padding:60px 0 20px;
+    width: 100vw;
+    margin-left: calc(-50vw + 50%);
+    clear: both;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+}
+.footer .row{
+    display: flex;
+    justify-content: space-around;
+    width: 100vw;
+    position: relative;
+    left: 50%;
+    right: 50%;
+    margin-left: -50vw;
+    margin-right: -50vw;
+    padding: 0;
+}
+
+/* Orders Page Styles */
+.orders-page {
+    padding: 20px 0;
+}
+
+.filter-buttons {
+    display: flex;
+    justify-content: center;
+    gap: 10px;
+    margin-bottom: 20px;
+}
+
+.filter-buttons button {
+    padding: 10px 20px;
+    background: #ff523b;
+    color: white;
+    border: none;
+    cursor: pointer;
+    border-radius: 5px;
+}
+
+.filter-buttons button:hover {
+    background: #563434;
+}
+
+.order-card {
+    border: 1px solid #ddd;
+    border-radius: 8px;
+    padding: 20px;
+    margin-bottom: 20px;
+    background: #fff;
+}
+
+.order-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 15px;
+}
+
+.order-header h3 {
+    margin: 0;
+    color: #333;
+}
+
+.order-status {
+    padding: 5px 10px;
+    border-radius: 4px;
+    font-size: 12px;
+    font-weight: bold;
+    text-transform: uppercase;
+}
+
+.order-status.pending {
+    background: #fff3cd;
+    color: #856404;
+}
+
+.order-status.delivered {
+    background: #d4edda;
+    color: #155724;
+}
+
+.order-items {
+    margin-bottom: 15px;
+}
+
+.order-item {
+    display: flex;
+    align-items: center;
+    margin-bottom: 10px;
+    padding: 10px;
+    border: 1px solid #eee;
+    border-radius: 4px;
+}
+
+.order-item img {
+    width: 60px;
+    height: 60px;
+    object-fit: cover;
+    margin-right: 15px;
+}
+
+.item-details p {
+    margin: 0 0 5px 0;
+    font-weight: bold;
+}
+
+.item-details small {
+    color: #666;
+}
+
+.order-total {
+    text-align: right;
+    font-size: 18px;
+    color: #ff523b;
+}
+
+/* Checkout Button */
+.checkout-btn {
+    text-align: center;
+    margin-top: 20px;
+}
+
+.checkout-btn button {
+    background: #ff523b;
+    color: white;
+    border: none;
+    padding: 15px 30px;
+    font-size: 16px;
+    cursor: pointer;
+    border-radius: 5px;
+}
+
+.checkout-btn button:hover {
+    background: #563434;
+}
+
+/* Deliver Button */
+.deliver-btn {
+    background: #28a745;
+    color: white;
+    border: none;
+    padding: 8px 16px;
+    margin-left: 10px;
+    border-radius: 4px;
+    cursor: pointer;
+    font-size: 14px;
+}
+
+.deliver-btn:hover {
+    background: #218838;
 }
 
 .footer p{
@@ -229,6 +396,7 @@ small{
 }
 .footer-col-1{
     flex-basis: 30%;
+    padding: 0 20px;
 }
 .footer-col-2{
     flex: 1;
@@ -318,7 +486,14 @@ ul{
     .cart-info p{
         display: none;
     }
-    
+    .footer .row{
+        flex-direction: column;
+        align-items: center;
+    }
+    .footer-col-1, .footer-col-2, .footer-col-3, .footer-col-4{
+        text-align: center;
+        margin-bottom: 20px;
+    }
 
 }
 
@@ -465,7 +640,7 @@ th:last-child{
 .form-container{
     background: #fff;
     width:300px;
-    height: 400px;
+    height: 600px;
     position: relative;
     text-align: center;
     padding: 20px 0;
@@ -497,7 +672,7 @@ th:last-child{
 form input{
     width: 100%;
     height: 30px;
-    margin: 10px 0;
+    margin: 5px 0;
     padding: 0 10px;
     border: 1px solid #ccc;
 }

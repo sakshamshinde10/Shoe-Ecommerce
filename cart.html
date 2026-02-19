@@ -10,6 +10,7 @@
         <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@200;300;400;500;600;700&display=swap" rel="stylesheet">
         <!--added a cdn link by searching font awesome4 cdn and getting this link from https://www.bootstrapcdn.com/fontawesome/ this url*/-->
         <link rel="stylesheet" href="https://stackpath.bootstrapcdn.com/font-awesome/4.7.0/css/font-awesome.min.css">
+        <script src="script.js"></script>
 
     </head>
     <body>
@@ -26,10 +27,11 @@
                          <li><a href="">About</a></li>
                          <li><a href="">Contact</a></li>
                          <li><a href="account.html">Account</a></li>
+                         <li><a href="my-orders.html">My Orders</a></li>
 
                     </ul>
                 </nav>
-                <a href="cart.html"><img src="images/cart.png" width="30px" height="30px"></a>
+                <a href="cart.html"><img src="images/cart.png" width="30px" height="30px"><span id="cart-counter" style="background:red; color:white; border-radius:50%; padding:2px 6px; font-size:12px; display:none;"></span></a>
                 <img src="images/menu.png" class="menu-icon" onClick="menutoggle()" >
             </div>
            
@@ -41,71 +43,29 @@
 
         <div class="small-container cart-page">
         <table>
-            <tr>
-                <th>Product</th>
-                <th>Quantity</th>
-                <th>Subtotal</th>
-            </tr>
-            <tr>
-                <td>
-                    <div class="cart-info">
-                        <img src="images/buy-1.jpg">
-                        <div>
-                            <p>Red Printed T-Shirt</p>
-                            <small>Price: $50.00</small><br>
-                            <a href="">Remove</a>
-                        </div>
-                    </div>
-                </td>
-                <td><input type="number" vlaue="1"></td>
-                <td>$50.00</td>
-            </tr>
-            <tr>
-                <td>
-                    <div class="cart-info">
-                        <img src="images/buy-2.jpg">
-                        <div>
-                            <p>Red Printed T-Shirt</p>
-                            <small>Price: $50.00</small><br>
-                            <a href="">Remove</a>
-                        </div>
-                    </div>
-                </td>
-                <td><input type="number" vlaue="1"></td>
-                <td>$50.00</td>
-            </tr>
-            <tr>
-                <td>
-                    <div class="cart-info">
-                        <img src="images/buy-3.jpg">
-                        <div>
-                            <p>Red Printed T-Shirt</p>
-                            <small>Price: $50.00</small><br>
-                            <a href="">Remove</a>
-                        </div>
-                    </div>
-                </td>
-                <td><input type="number" vlaue="1"></td>
-                <td>$50.00</td>
-            </tr>
+            <thead>
+                <tr>
+                    <th>Product</th>
+                    <th>Quantity</th>
+                    <th>Subtotal</th>
+                </tr>
+            </thead>
+            <tbody>
+                <!-- Cart items will be dynamically inserted here -->
+            </tbody>
+        </table>
+
+        <div class="total-price">
+            <table>
+                <tbody>
+                    <!-- Total prices will be dynamically inserted here -->
+                </tbody>
             </table>
-            
-            <div class="total-price">
-                <table>
-                    <tr>
-                        <td>Subtotal</td>
-                        <td>$200.00</td>
-                    </tr>
-                    <tr>
-                        <td>Tax</td>
-                        <td>$35.00</td>
-                    </tr>
-                    <tr>
-                        <td>Total</td>
-                        <td>$230.00</td>
-                    </tr>
-                </table>
-            </div>
+        </div>
+
+        <div class="checkout-btn">
+            <button onclick="checkout()">Checkout</button>
+        </div>
         </div>
         
         
@@ -149,7 +109,7 @@
             </div>
             
             <hr><!--horizontal line-->
-            <p class="copyright">Copyright 2021 - Apurba Kr. Pramanik</p>
+            <p class="copyright">Copyright 2025 -- Saksham Shinde -- </p>
             
         </div>
     </div>

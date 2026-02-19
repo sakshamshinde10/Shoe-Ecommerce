@@ -1,0 +1,163 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>My Orders - Shoe Ecommerce</title>
+    <link rel="stylesheet" href="style.css">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://stackpath.bootstrapcdn.com/font-awesome/4.7.0/css/font-awesome.min.css">
+</head>
+<body>
+    <!-- Header -->
+    <div class="container">
+        <div class="navbar">
+            <div class="logo">
+                <a href="index.html"><img src="images/logo.png" width="125px"></a>
+            </div>
+            <nav>
+                <ul id="MenuItems">
+                    <li><a href="index.html">Home</a></li>
+                    <li><a href="products.html">Products</a></li>
+                    <li><a href="account.html">Account</a></li>
+                    <li><a href="my-orders.html">My Orders</a></li>
+                    <li><a href="cart.html">Cart <span id="cart-counter" style="display: none;"></span></a></li>
+                </ul>
+            </nav>
+            <img src="images/menu.png" class="menu-icon" onclick="menutoggle()">
+        </div>
+    </div>
+
+    <!-- My Orders Page -->
+    <div class="small-container orders-page">
+        <h2 class="title">My Orders</h2>
+
+        <!-- Filter Buttons -->
+        <div class="filter-buttons">
+            <button onclick="filterMyOrders('')">All Orders</button>
+            <button onclick="filterMyOrders('pending')">Pending</button>
+            <button onclick="filterMyOrders('delivered')">Delivered</button>
+        </div>
+
+        <!-- Orders Container -->
+        <div id="my-orders-container">
+        </div>
+    </div>
+
+    <!-- Footer -->
+    <div class="footer">
+        <div class="container">
+            <div class="row">
+                <div class="footer-col-1">
+                    <h3>Download Our App</h3>
+                    <p>Download App for Android and ios mobile phone.</p>
+                    <div class="app-logo">
+                        <img src="images/play-store.png">
+                        <img src="images/app-store.png">
+                    </div>
+                </div>
+                <div class="footer-col-2">
+                    <img src="images/logo-white.png">
+                    <p>Our Purpose Is To Sustainably Make the Pleasure and Benefits of Sports Accessible to the Many.</p>
+                </div>
+                <div class="footer-col-3">
+                    <h3>Useful Links</h3>
+                    <ul>
+                        <li>Coupons</li>
+                        <li>Blog Post</li>
+                        <li>Return Policy</li>
+                        <li>Join Affiliate</li>
+                    </ul>
+                </div>
+                <div class="footer-col-4">
+                    <h3>Follow us</h3>
+                    <ul>
+                        <li>Facebook</li>
+                        <li>Twitter</li>
+                        <li>Instagram</li>
+                        <li>Youtube</li>
+                    </ul>
+                </div>
+            </div>
+            <hr>
+            <p class="copyright">Copyright 2025 - Saksham Shinde</p>
+        </div>
+    </div>
+
+    <!-- JS -->
+    <script src="script.js"></script>
+    <script>
+        // Load and display orders for current user
+        async function loadMyOrders(status = '') {
+            if (!currentUser) {
+                alert('Please login to view your orders.');
+                window.location.href = 'account.html';
+                return;
+            }
+
+            try {
+                const response = await fetch(`http://localhost:3001/api/orders/user/${currentUser.id}`);
+                if (response.ok) {
+                    let orders = await response.json();
+                    if (status) {
+                        orders = orders.filter(order => order.status === status);
+                    }
+                    displayMyOrders(orders);
+                } else {
+                    document.getElementById('my-orders-container').innerHTML = '<p>Failed to load orders.</p>';
+                }
+            } catch (error) {
+                console.error('Error loading orders:', error);
+                document.getElementById('my-orders-container').innerHTML = '<p>Error loading orders. Please check your connection.</p>';
+            }
+        }
+
+        // Display orders
+        function displayMyOrders(orders) {
+            const container = document.getElementById('my-orders-container');
+            if (!container) return;
+
+            if (orders.length === 0) {
+                container.innerHTML = '<p>No orders found.</p>';
+                return;
+            }
+
+            container.innerHTML = orders.map(order => `
+                <div class="order-card">
+                    <div class="order-header">
+                        <h3>Order ID: ${order.id}</h3>
+                        <span class="order-status ${order.status}">${order.status}</span>
+                        <p>Order Date: ${new Date(order.orderDate).toLocaleDateString()}</p>
+                    </div>
+                    <div class="order-items">
+                        ${order.items.map(item => `
+                            <div class="order-item">
+                                <img src="${item.image}" alt="${item.name}">
+                                <div class="item-details">
+                                    <p>${item.name}</p>
+                                    <small>Size: ${item.size} | Quantity: ${item.quantity}</small>
+                                    <p>₹${(item.price * item.quantity).toFixed(2)}</p>
+                                </div>
+                            </div>
+                        `).join('')}
+                    </div>
+                    <div class="order-total">
+                        <strong>Total: ₹${order.total.toFixed(2)}</strong>
+                    </div>
+                </div>
+            `).join('');
+        }
+
+        // Filter orders
+        function filterMyOrders(status) {
+            loadMyOrders(status);
+        }
+
+        // Load all orders on page load
+        document.addEventListener('DOMContentLoaded', function() {
+            loadMyOrders();
+            updateCartCounter();
+        });
+    </script>
+</body>
+</html>

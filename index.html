@@ -10,6 +10,7 @@
         <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@200;300;400;500;600;700&display=swap" rel="stylesheet">
         <!--added a cdn link by searching font awesome4 cdn and getting this link from https://www.bootstrapcdn.com/fontawesome/ this url*/-->
         <link rel="stylesheet" href="https://stackpath.bootstrapcdn.com/font-awesome/4.7.0/css/font-awesome.min.css">
+        <script src="script.js"></script>
 
     </head>
     <body>
@@ -23,13 +24,13 @@
                     <ul id="MenuItems">
                         <li><a href="index.html">Home</a></li>
                          <li><a href="products.html">Products</a></li>
-                         <li><a href="">About</a></li>
-                         <li><a href="">Contact</a></li>
+                         <li><a href="contact.html">Contact</a></li>
                          <li><a href="account.html">Account</a></li>
+                    <li><a href="my-orders.html">My Orders</a></li>
 
                     </ul>
                 </nav>
-                <a href="cart.html"><img src="images/cart.png" width="30px" height="30px"></a>
+                <a href="cart.html"><img src="images/cart.png" width="30px" height="30px"><span id="cart-counter" style="background:red; color:white; border-radius:50%; padding:2px 6px; font-size:12px; display:none;"></span></a>
                 <img src="images/menu.png" class="menu-icon" onClick="menutoggle()" >
             </div>
             <div class="row">
@@ -67,21 +68,22 @@
             <h2 class="title" >Featured Products</h2>
                 <div class="row">
                     <div class="col-4">
-                        <a href="products-details.html"><img src="images/product-11.jpg"></a>
-                        <a href="products-details.html"><h4>Downshifter Sports Shoes</h4></a>
+                        <a href="#" onclick="viewProduct('Downshifter Sports Shoes', '₹5000', 'images/product-11.jpg')"><img src="images/product-11.jpg"></a>
+                        <a href="#" onclick="viewProduct('Downshifter Sports Shoes', '₹5000', 'images/product-11.jpg')"><h4>Downshifter Sports Shoes</h4></a>
                         <div class="rating">
-                            <!--(before this added awesome4 cdn font link to the head)added a cdn link by searching font awesome4 icon and from the site  search the star entering the first option and getting a link of this fa-star*-->
+                   
                             <i class="fa fa-star" ></i>
                             <i class="fa fa-star" ></i>
                             <i class="fa fa-star" ></i>
                             <i class="fa fa-star-half-o" ></i>
                             <i class="fa fa-star-o" ></i>
                         </div>
-                        <p>$50.00</p>
+                        <p>₹5000</p>
+                        <button class="btn" onclick="viewProduct('Downshifter Sports Shoes', '₹5000', 'images/product-11.jpg')">View Product</button>
                     </div>
                     <div class="col-4">
-                        <a href="products-details.html"><img src="images/product-2.jpg"></a>
-                        <h4>Lace-Up Running Shoes</h4>
+                        <a href="#" onclick="viewProduct('Lace-Up Running Shoes', '₹3500', 'images/product-2.jpg')"><img src="images/product-2.jpg"></a>
+                        <h4 onclick="viewProduct('Lace-Up Running Shoes', '₹3500', 'images/product-2.jpg')">Lace-Up Running Shoes</h4>
                         <div class="rating">
                             <i class="fa fa-star" ></i>
                             <i class="fa fa-star" ></i>
@@ -89,11 +91,12 @@
                             <i class="fa fa-star" ></i>
                             <i class="fa fa-star-half-o" ></i>
                         </div>
-                        <p>$35.00</p>
+                        <p>₹3500</p>
+                        <button class="btn" onclick="viewProduct('Lace-Up Running Shoes', '₹3500', 'images/product-2.jpg')">View Product</button>
                     </div>
                     <div class="col-4">
-                        <a href="products-details.html"><img src="images/product-3.jpg"></a>
-                        <h4>Lace Fastening Shoes</h4>
+                        <a href="#" onclick="viewProduct('Lace Fastening Shoes', '₹1500', 'images/product-3.jpg')"><img src="images/product-3.jpg"></a>
+                        <h4 onclick="viewProduct('Lace Fastening Shoes', '₹1500', 'images/product-3.jpg')">Lace Fastening Shoes</h4>
                         <div class="rating">
                             <i class="fa fa-star" ></i>
                             <i class="fa fa-star" ></i>
@@ -101,11 +104,12 @@
                             <i class="fa fa-star" ></i>
                             <i class="fa fa-star-o" ></i>
                         </div>
-                        <p>$15.00</p>
+                        <p>₹1500</p>
+                        <button class="btn" onclick="viewProduct('Lace Fastening Shoes', '₹1500', 'images/product-3.jpg')">View Product</button>
                     </div>
                     <div class="col-4">
-                        <a href="products-details.html"><img src="images/product-10.jpg"></a>
-                        <h4>Flat Lace-Fastening Shoes</h4>
+                        <a href="#" onclick="viewProduct('Flat Lace-Fastening Shoes', '₹4800', 'images/product-10.jpg')"><img src="images/product-10.jpg"></a>
+                        <h4 onclick="viewProduct('Flat Lace-Fastening Shoes', '₹4800', 'images/product-10.jpg')">Flat Lace-Fastening Shoes</h4>
                         <div class="rating">
                             <i class="fa fa-star" ></i>
                             <i class="fa fa-star" ></i>
@@ -113,16 +117,17 @@
                             <i class="fa fa-star-o" ></i>
                             <i class="fa fa-star-o" ></i>
                         </div>
-                        <p>$48.00</p>
-                    </div>  
+                        <p>₹4800</p>
+                        <button class="btn" onclick="viewProduct('Flat Lace-Fastening Shoes', '₹4800', 'images/product-10.jpg')">View Product</button>
+                    </div>
                 </div>
             
             
              <h2 class="title" >Latest Products</h2>
                 <div class="row">
                     <div class="col-4">
-                        <a href="products-details.html"><img src="images/product-5.jpg"></a>
-                        <h4>Flat Heel gray hoes</h4>
+                        <a href="#" onclick="viewProduct('Flat Heel gray hoes', '₹5000', 'images/product-5.jpg')"><img src="images/product-5.jpg"></a>
+                        <h4 onclick="viewProduct('Flat Heel gray hoes', '₹5000', 'images/product-5.jpg')">Flat Heel gray hoes</h4>
                         <div class="rating">
                             <!--(before this added awesome4 cdn font link to the head)added a cdn link by searching font awesome4 icon and from the site  search the star entering the first option and getting a link of this fa-star*-->
                             <i class="fa fa-star" ></i>
@@ -131,11 +136,12 @@
                             <i class="fa fa-star-half-o" ></i>
                             <i class="fa fa-star-o" ></i>
                         </div>
-                        <p>$50.00</p>
+                        <p>₹5000</p>
+                        <button class="btn" onclick="viewProduct('Flat Heel gray hoes', '₹5000', 'images/product-5.jpg')">View Product</button>
                     </div>
                     <div class="col-4">
-                        <a href="products-details.html"><img src="images/product-3.jpg"></a>
-                        <h4>Lace-Fastening black Shoes</h4>
+                        <a href="#" onclick="viewProduct('Lace-Fastening Blue Shoes', '₹2100', 'images/product-3.jpg')"><img src="images/product-3.jpg"></a>
+                        <h4 onclick="viewProduct('Lace-Fastening black Shoes', '₹2100', 'images/product-3.jpg')">Lace-Fastening Blue Shoes</h4>
                         <div class="rating">
                             <i class="fa fa-star" ></i>
                             <i class="fa fa-star" ></i>
@@ -143,11 +149,12 @@
                             <i class="fa fa-star" ></i>
                             <i class="fa fa-star-half-o" ></i>
                         </div>
-                        <p>$21.00</p>
+                        <p>₹2100</p>
+                        <button class="btn" onclick="viewProduct('Lace-Fastening black Shoes', '₹2100', 'images/product-3.jpg')">View Product</button>
                     </div>
                     <div class="col-4">
-                        <a href="products-details.html"><img src="images/product-7.jpg"></a>
-                        <h4>HRX Men's cotton socks</h4>
+                        <a href="#" onclick="viewProduct('HRX Men\'s cotton socks', '₹900', 'images/product-7.jpg')"><img src="images/product-7.jpg"></a>
+                        <h4 onclick="viewProduct('HRX Men\'s cotton socks', '₹900', 'images/product-7.jpg')">HRX Men's cotton socks</h4>
                         <div class="rating">
                             <i class="fa fa-star" ></i>
                             <i class="fa fa-star" ></i>
@@ -155,11 +162,12 @@
                             <i class="fa fa-star" ></i>
                             <i class="fa fa-star-o" ></i>
                         </div>
-                        <p>$09.00</p>
+                        <p>₹900</p>
+                        <button class="btn" onclick="viewProduct('HRX Men\'s cotton socks', '₹900', 'images/product-7.jpg')">View Product</button>
                     </div>
                     <div class="col-4">
-                        <a href="products-details.html"><img src="images/product-2.jpg"></a>
-                        <h4>Lace-Up Running Shoes</h4>
+                        <a href="#" onclick="viewProduct('Lace-Up Running Shoes', '₹3500', 'images/product-2.jpg')"><img src="images/product-2.jpg"></a>
+                        <h4 onclick="viewProduct('Lace-Up Running Shoes', '₹3500', 'images/product-2.jpg')">Lace-Up Running Shoes</h4>
                         <div class="rating">
                             <i class="fa fa-star" ></i>
                             <i class="fa fa-star" ></i>
@@ -167,14 +175,15 @@
                             <i class="fa fa-star-o" ></i>
                             <i class="fa fa-star-o" ></i>
                         </div>
-                        <p>$35.00</p>
-                    </div>  
+                        <p>₹3500</p>
+                        <button class="btn" onclick="viewProduct('Lace-Up Running Shoes', '₹3500', 'images/product-2.jpg')">View Product</button>
+                    </div>
                 </div>
             <!--new row for the latest product-->
                 <div class="row">
                     <div class="col-4">
-                        <a href="products-details.html"><img src="images/product-7.jpg"></a>
-                        <h4>HRX cotton socks</h4>
+                        <a href="#" onclick="viewProduct('HRX cotton socks', '₹1000', 'images/product-7.jpg')"><img src="images/product-7.jpg"></a>
+                        <h4 onclick="viewProduct('HRX cotton socks', '₹1000', 'images/product-7.jpg')">HRX cotton socks</h4>
                         <div class="rating">
                             <!--(before this added awesome4 cdn font link to the head)added a cdn link by searching font awesome4 icon and from the site  search the star entering the first option and getting a link of this fa-star*-->
                             <i class="fa fa-star" ></i>
@@ -183,11 +192,12 @@
                             <i class="fa fa-star-half-o" ></i>
                             <i class="fa fa-star-o" ></i>
                         </div>
-                        <p>$10.00</p>
+                        <p>₹900</p>
+                        <button class="btn" onclick="viewProduct('HRX cotton socks', '₹900', 'images/product-7.jpg')">View Product</button>
                     </div>
                     <div class="col-4">
-                        <a href="products-details.html"><img src="images/product-10.jpg"></a>
-                        <h4>Flat Lace-Fastening Shoes</h4>
+                        <a href="#" onclick="viewProduct('Flat Lace-Fastening Shoes', '₹4800', 'images/product-10.jpg')"><img src="images/product-10.jpg"></a>
+                        <h4 onclick="viewProduct('Flat Lace-Fastening Shoes', '₹4800', 'images/product-10.jpg')">Flat Lace-Fastening Shoes</h4>
                         <div class="rating">
                             <i class="fa fa-star" ></i>
                             <i class="fa fa-star" ></i>
@@ -195,11 +205,12 @@
                             <i class="fa fa-star" ></i>
                             <i class="fa fa-star-half-o" ></i>
                         </div>
-                        <p>$48.00</p>
+                        <p>₹4800</p>
+                        <button class="btn" onclick="viewProduct('Flat Lace-Fastening Shoes', '₹4800', 'images/product-10.jpg')">View Product</button>
                     </div>
                     <div class="col-4">
-                        <a href="products-details.html"><img src="images/product-11.jpg"></a>
-                        <h4>Loafers Men (Gray)</h4>
+                        <a href="#" onclick="viewProduct('Formal Loafers', '₹1500', 'images/product-13.jpg')"><img src="images/product-13.jpg"></a>
+                        <h4 onclick="viewProduct('Formal Loafers', '₹1500', 'images/product-13.jpg')">Formal Loafers</h4>
                         <div class="rating">
                             <i class="fa fa-star-o" ></i>
                             <i class="fa fa-star" ></i>
@@ -207,11 +218,12 @@
                             <i class="fa fa-star" ></i>
                             <i class="fa fa-star-o" ></i>
                         </div>
-                        <p>$15.00</p>
+                        <p>₹4600</p>
+                        <button class="btn" onclick="viewProduct('Formal Loafers', '₹4600', 'images/product-13.jpg')">View Product</button>
                     </div>
                     <div class="col-4">
-                        <a href="products-details.html"><img src="images/product-12.jpg"></a>
-                        <h4>Lace-Fastening white Shoes</h4>
+                        <a href="#" onclick="viewProduct('Lace-Fastening white Shoes', '₹2100', 'images/product-12.jpg')"><img src="images/product-12.jpg"></a>
+                        <h4 onclick="viewProduct('Lace-Fastening white Shoes', '₹2100', 'images/product-12.jpg')">Lace-Fastening white Shoes</h4>
                         <div class="rating">
                             <i class="fa fa-star" ></i>
                             <i class="fa fa-star" ></i>
@@ -219,8 +231,9 @@
                             <i class="fa fa-star-o" ></i>
                             <i class="fa fa-star-o" ></i>
                         </div>
-                        <p>$21.00</p>
-                    </div>  
+                        <p>₹2100</p>
+                        <button class="btn" onclick="viewProduct('Lace-Fastening white Shoes', '₹2100', 'images/product-12.jpg')">View Product</button>
+                    </div>
                 </div>
             </div>
         
@@ -249,20 +262,20 @@
                 <div class="row">
                     <div class="col-3">
                         <i class="fa fa-quote-left" ></i>
-                        <p>Lorem Ipsum is simply dummy text of the printing and typesetting industry. Lorem Ipsum has been the industry's standard dummy text ever since the 1500s, when an unknown printer took a galley of type and scrambled it to make a type specimen book. </p>
+                        <p>“Absolutely love these shoes! They’re super comfortable, stylish, and fit perfectly. Great quality at a fair price — definitely buying again!” </p>
                         <div class="rating"> 
                             <i class="fa fa-star" ></i>
                             <i class="fa fa-star" ></i>
                             <i class="fa fa-star" ></i>
                             <i class="fa fa-star" ></i>
-                            <i class="fa fa-star-o" ></i>
+                            <i class="fa fa-star" ></i>
                         </div>
                         <img src="images/user-1.png">
                         <h3>Sean Parkar</h3>
                     </div>
                     <div class="col-3">
                         <i class="fa fa-quote-left" ></i>
-                        <p>It is a long established fact that a reader will be distracted by the readable content of a page when looking at its layout. The point of using Lorem Ipsum is that it has a more-or-less normal distribution of letters, as opposed to using 'Content here, content here', making it look like readable English.</p>
+                        <p>“The craftsmanship and comfort of these shoes exceeded my expectations. From the sleek design to the premium materials, every detail reflects top-notch quality. A perfect blend of fashion and functionality — I’m proud to be a loyal customer!”</p>
                         <div class="rating">
                             <i class="fa fa-star" ></i>
                             <i class="fa fa-star" ></i>
@@ -275,13 +288,14 @@
                     </div>
                     <div class="col-3">
                         <i class="fa fa-quote-left" ></i>
-                        <p>Lorem Ipsum is simply dummy text of the printing and typesetting industry. Lorem Ipsum has been the industry's standard dummy text ever since the 1500s, when an unknown printer took a galley of type and scrambled it to make a type specimen book. </p>
+                        <p>“Comfort meets style! 👟 These shoes are my new favorite — lightweight, durable, and look amazing with any outfit. #ShoeGoals #PerfectFit” </p>
                         <div class="rating"> 
                             <i class="fa fa-star" ></i>
                             <i class="fa fa-star" ></i>
                             <i class="fa fa-star" ></i>
                             <i class="fa fa-star" ></i>
-                            <i class="fa fa-star-o" ></i>
+                            <i class="fa fa-star" ></i>
+                            
                         </div>
                         <img src="images/user-3.png">
                         <h3>Mabel Joe</h3>
@@ -290,28 +304,8 @@
             </div>
         </div>
         
-        <!----------------------------------Brands------------------------------------>
-        <div class="brands">
-            <div class="small-container">
-                <div class="row">
-                    <div class="col-5">
-                        <img src="images/logo-godrej.png" alt="">
-                    </div>
-                    <div class="col-5">
-                        <img src="images/logo-oppo.png" alt="">
-                    </div>
-                    <div class="col-5">
-                        <img src="images/logo-coca-cola.png" alt="">
-                    </div>
-                    <div class="col-5">
-                        <img src="images/logo-paypal.png" alt="">
-                    </div>
-                    <div class="col-5">
-                        <img src="images/logo-philips.png" alt="">
-                    </div>
-                </div>
-            </div>
-        </div>
+ 
+      
         
         
         <!----------------------------------footer------------------------------------->
@@ -353,7 +347,7 @@
             </div>
             
             <hr><!--horizontal line-->
-            <p class="copyright">Copyright 2021 - Apurba Kr. Pramanik</p>
+            <p class="copyright">Copyright 2025  -- Saksham Shinde --   </p>
             
         </div>
     </div>

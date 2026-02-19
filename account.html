@@ -1,82 +1,77 @@
 <!DOCTYPE html>
-<html>
-    
-    <head>
-        <meta charset="utf-8">
-        <meta name="viewport" content="width-device-width, initial-scale=1.0">
-        <title>All Products - Redstore</title>
-        <link rel="stylesheet" href="style.css">
-        <link rel="preconnect" href="https://fonts.gstatic.com">
-        <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@200;300;400;500;600;700&display=swap" rel="stylesheet">
-        <!--added a cdn link by searching font awesome4 cdn and getting this link from https://www.bootstrapcdn.com/fontawesome/ this url*/-->
-        <link rel="stylesheet" href="https://stackpath.bootstrapcdn.com/font-awesome/4.7.0/css/font-awesome.min.css">
-
-    </head>
-    <body>
-        <!--<div class ="header">-->
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Account - Redstore</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="preconnect" href="https://fonts.gstatic.com">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@200;300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://stackpath.bootstrapcdn.com/font-awesome/4.7.0/css/font-awesome.min.css">
+    <script src="script.js"></script>
+</head>
+<body>
+    <div class="header">
         <div class="container">
             <div class="navbar">
                 <div class="logo">
                     <a href="index.html"><img src="images/logo.png" width="125px"></a>
                 </div>
-                 <nav>
+                <nav>
                     <ul id="MenuItems">
                         <li><a href="index.html">Home</a></li>
-                         <li><a href="products.html">Products</a></li>
-                         <li><a href="">About</a></li>
-                         <li><a href="">Contact</a></li>
-                         <li><a href="account.html">Account</a></li>
-
+                        <li><a href="products.html">Products</a></li>
+                        <li><a href="">About</a></li>
+                        <li><a href="">Contact</a></li>
+                        <li><a href="account.html">Account</a></li>
+                    <li><a href="my-orders.html">My Orders</a></li>
+                        <li><a href="#" onclick="logoutUser()">Logout</a></li>
                     </ul>
                 </nav>
-                <a href="cart.html"><img src="images/cart.png" width="30px" height="30px"></a>
-                <img src="images/menu.png" class="menu-icon" onClick="menutoggle()" >
+                <a href="cart.html"><img src="images/cart.png" width="30px" height="30px"><span id="cart-counter" style="background:red; color:white; border-radius:50%; padding:2px 6px; font-size:12px; display:none;"></span></a>
+                <img src="images/menu.png" class="menu-icon" onclick="menutoggle()">
             </div>
-           
         </div>
-    <!--</div>-->
-    
-        
-        <!------------------------------ account-page details------------------------------>
+    </div>
 
-        <div class="account-page">
-            <div class="container">
-                <div class="row">
-                    <div class="col-2">
-                        <img src="images/image1.png" width="100%">
-                    </div>
-                    <div class="col-2">
-                        <div class="form-container">
-                            <div class="form-btn">
-                                <span onclick="login()">Login</span>
-                                <span onclick="register()">Register</span>
-                                <hr id="Indicator">
-                            </div>
-                            <form id="LoginForm">
-                                <input type="text" placeholder="username">
-                                <input type="password" placeholder="password">
-                                <button type="submit" class="btn">Login</button>
-                                <a href="">Forgot password</a>
-                            </form>
-                            
-                            <form id="RegForm">
-                                <input type="text" placeholder="username">
-                                <input type="email" placeholder="email">
-                                <input type="password" placeholder="password">
-                                <button type="submit" class="btn">Register</button>
-                            </form>
+    <div class="account-page">
+        <div class="container">
+            <div class="row">
+                <div class="col-2">
+                    <img src="images/image1.png" width="100%">
+                </div>
+                <div class="col-2">
+                    <div class="form-container">
+                        <div class="form-btn">
+                            <span onclick="login()">Login</span>
+                            <span onclick="register()">Register</span>
+                            <hr id="Indicator">
                         </div>
+                        <form id="LoginForm">
+                            <input type="text" id="loginEmail" placeholder="Email" required>
+                            <input type="password" id="loginPassword" placeholder="Password" required>
+                            <button type="submit" class="btn">Login</button>
+                            <a href="">Forgot password</a>
+                        </form>
+                        <form id="RegForm">
+                            <input type="text" id="regName" placeholder="Name" required>
+                            <input type="email" id="regEmail" placeholder="Email" required>
+                            <input type="password" id="regPassword" placeholder="Password" required>
+                            <input type="text" id="regStreet" placeholder="Street Address" required>
+                            <input type="text" id="regCity" placeholder="City" required>
+                            <input type="text" id="regState" placeholder="State" required>
+                            <input type="text" id="regZipcode" placeholder="Zipcode" required>
+                            <input type="text" id="regCountry" placeholder="Country" required>
+                            <button type="submit" class="btn">Register</button>
+                        </form>
                     </div>
                 </div>
-                    
             </div>
         </div>
-        
-       
-        <!----------------------------------footer------------------------------------->
-        <div class ="footer">
+    </div>
+
+    <div class="footer">
         <div class="container">
-            
             <div class="row">
                 <div class="footer-col-1">
                     <h3>Download Our App</h3>
@@ -92,64 +87,91 @@
                 </div>
                 <div class="footer-col-3">
                     <h3>Useful Links</h3>
-                   <ul>
-                       <li>Coupons</li>
-                       <li>Blog Post</li>
-                       <li>Return Policy</li>
-                       <li>Join Affiliate</li>
+                    <ul>
+                        <li>Coupons</li>
+                        <li>Blog Post</li>
+                        <li>Return Policy</li>
+                        <li>Join Affiliate</li>
                     </ul>
                 </div>
                 <div class="footer-col-4">
                     <h3>Follow us</h3>
-                   <ul>
-                       <li>Facebook</li>
-                       <li>Twitter</li>
-                       <li>Instagram</li>
-                       <li>Youtube</li>
+                    <ul>
+                        <li>Facebook</li>
+                        <li>Twitter</li>
+                        <li>Instagram</li>
+                        <li>Youtube</li>
                     </ul>
                 </div>
-                
             </div>
-            
-            <hr><!--horizontal line-->
-            <p class="copyright">Copyright 2021 - Apurba Kr. Pramanik</p>
-            
+            <hr>
+            <p class="copyright">Copyright 2025 - Saksham Shinde</p>
         </div>
     </div>
-        
-        
-        <!-----------------------------------js for toggle menu-------------------------------------->
-        <script>
-            var menuItems=document.getElementById("MenuItems");
-            
-            MenuItems.style.maxHeight="0px";
-            function menutoggle(){
-                if(MenuItems.style.maxHeight == "0px"){
-                    MenuItems.style.maxHeight="200px";
-                }
-                else{
-                    MenuItems.style.maxHeight="0px";
-                }
-            }
-        </script>
-        
-                <!-----------------------------------js for toggle form-------------------------------------->
-        <script>
-            var LoginForm=document.getElementById("LoginForm");
-            var RegForm=document.getElementById("RegForm");
-            var Indicator=document.getElementById("Indicator");
-            
-            function register(){
-                RegForm.style.transform="translateX(0px)";
-                LoginForm.style.transform="translateX(0px)";
-                Indicator.style.transform="translateX(100px)"
-            }
-            function login(){
-                RegForm.style.transform="translateX(300px)";
-                LoginForm.style.transform="translateX(300px)";
-                Indicator.style.transform="translateX(0px)";
-            }
-        </script>
 
-    </body>
+    <script>
+        var LoginForm = document.getElementById("LoginForm");
+        var RegForm = document.getElementById("RegForm");
+        var Indicator = document.getElementById("Indicator");
+
+        function register() {
+            RegForm.style.transform = "translateX(0px)";
+            LoginForm.style.transform = "translateX(0px)";
+            Indicator.style.transform = "translateX(100px)";
+        }
+
+        function login() {
+            RegForm.style.transform = "translateX(300px)";
+            LoginForm.style.transform = "translateX(300px)";
+            Indicator.style.transform = "translateX(0px)";
+        }
+
+        // Initialize to login form
+        login();
+
+        // Handle registration
+        RegForm.addEventListener('submit', async function(e) {
+            e.preventDefault();
+            const name = document.getElementById('regName').value;
+            const email = document.getElementById('regEmail').value;
+            const password = document.getElementById('regPassword').value;
+            const street = document.getElementById('regStreet').value;
+            const city = document.getElementById('regCity').value;
+            const state = document.getElementById('regState').value;
+            const zipcode = document.getElementById('regZipcode').value;
+            const country = document.getElementById('regCountry').value;
+
+            const success = await registerUser(name, email, password, street, city, state, zipcode, country);
+            if (success) {
+                RegForm.reset();
+                login(); // Switch to login
+            }
+        });
+
+        // Handle login
+        LoginForm.addEventListener('submit', async function(e) {
+            e.preventDefault();
+            const email = document.getElementById('loginEmail').value;
+            const password = document.getElementById('loginPassword').value;
+
+            const success = await loginUser(email, password);
+            if (success) {
+                LoginForm.reset();
+                // Optionally redirect to home or update UI
+                window.location.href = 'index.html';
+            }
+        });
+
+        // Menu toggle
+        var menuItems = document.getElementById("MenuItems");
+        menuItems.style.maxHeight = "0px";
+        function menutoggle() {
+            if (menuItems.style.maxHeight == "0px") {
+                menuItems.style.maxHeight = "200px";
+            } else {
+                menuItems.style.maxHeight = "0px";
+            }
+        }
+    </script>
+</body>
 </html>
